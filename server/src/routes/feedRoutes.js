@@ -8,6 +8,7 @@ import {
   getRecipes,
   mixFeedBatch
 } from '../controllers/feedController.js';
+import { updateIngredient, deleteIngredient, deleteRecipe } from '../controllers/feedController.js';
 import { protect } from '../middlewares/authMiddleware.js';
 
 const router = express.Router();
@@ -21,5 +22,9 @@ router.post('/purchase', recordFeedPurchase);
 router.get('/recipes', getRecipes);
 router.post('/recipes', createRecipe);
 router.post('/mix', mixFeedBatch);
+
+router.put('/ingredients/:id', updateIngredient);
+router.delete('/ingredients/:id', deleteIngredient);
+router.delete('/recipes/:id', deleteRecipe);
 
 export default router;

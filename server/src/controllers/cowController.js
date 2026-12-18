@@ -190,3 +190,43 @@ export const getCowProfile = async (req, res, next) => {
         next(err);
     }
 };
+export const updateCow = async (req, res, next) => {
+    try {
+        const allowedFields = [
+            'tagNumber', 'name', 'breed', 'dob', 'isDobEstimated',
+            'photoUrl', 'sireInfo', 'status', 'lactationStatus', 'reproStatus'
+        ];
+        const updates = {};
+        for (const key of allowedFields) {
+            if (req.body[key] !== undefined) updates[key] = req.body[key];
+        }
+
+        const cow = await Cow.findOneAndUpdate(
+            { _id: req.params.id, farmId: req.farmId },
+            { $set: updates },
+            { new: true, runValidators: true }
+        );
+
+        if (!cow) {
+            return res.status(404).json({ success: false, message: 'Animal not found' });
+        }
+
+        res.json({ success: true, cow });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// HARD DELETE COW (use only for mistaken entries; prefer PUT status: "SOLD" for real history)
+export const deleteCow = async (req, res, next) => {
+    try {
+        const cow = await Cow.findOneAndDelete({ _id: req.params.id, farmId: req.farmId });
+        if (!cow) {
+            return res.status(404).json({ success: false, message: 'Animal not found' });
+        }
+        await TimelineEvent.deleteMany({ cowId: cow._id, farmId: req.farmId });
+        res.json({ success: true, message: `Deleted ${cow.tagNumber}` });
+    } catch (err) {
+        next(err);
+    }
+};

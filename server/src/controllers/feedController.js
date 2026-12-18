@@ -209,3 +209,38 @@ export const mixFeedBatch = async (req, res, next) => {
         session.endSession();
     }
 };
+export const updateIngredient = async (req, res, next) => {
+    try {
+        const ingredient = await FeedIngredient.findOneAndUpdate(
+            { _id: req.params.id, farmId: req.farmId },
+            { $set: req.body },
+            { new: true, runValidators: true }
+        );
+        if (!ingredient) return res.status(404).json({ success: false, message: 'Ingredient not found' });
+        res.json({ success: true, ingredient });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// DELETE INGREDIENT
+export const deleteIngredient = async (req, res, next) => {
+    try {
+        const ingredient = await FeedIngredient.findOneAndDelete({ _id: req.params.id, farmId: req.farmId });
+        if (!ingredient) return res.status(404).json({ success: false, message: 'Ingredient not found' });
+        res.json({ success: true, message: 'Ingredient deleted' });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// DELETE RECIPE
+export const deleteRecipe = async (req, res, next) => {
+    try {
+        const recipe = await FeedRecipe.findOneAndDelete({ _id: req.params.id, farmId: req.farmId });
+        if (!recipe) return res.status(404).json({ success: false, message: 'Recipe not found' });
+        res.json({ success: true, message: 'Recipe deleted' });
+    } catch (err) {
+        next(err);
+    }
+};

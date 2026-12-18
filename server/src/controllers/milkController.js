@@ -259,3 +259,40 @@ export const recordBulkMilk = async (req, res, next) => {
         next(err);
     }
 };
+// DELETE A MISTAKEN MILK LOG
+export const deleteMilkLog = async (req, res, next) => {
+    try {
+        const log = await MilkLog.findOneAndDelete({ _id: req.params.id, farmId: req.farmId });
+        if (!log) return res.status(404).json({ success: false, message: 'Milk log not found' });
+        res.json({ success: true, message: 'Milk log deleted' });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// UPDATE QUALITY LOG
+export const updateMilkQuality = async (req, res, next) => {
+    try {
+        const log = await MilkQualityLog.findOneAndUpdate(
+            { _id: req.params.id, farmId: req.farmId },
+            { $set: req.body },
+            { new: true, runValidators: true }
+        );
+        if (!log) return res.status(404).json({ success: false, message: 'Quality log not found' });
+        res.json({ success: true, qualityLog: log });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// DELETE QUALITY LOG
+export const deleteMilkQuality = async (req, res, next) => {
+    try {
+        const log = await MilkQualityLog.findOneAndDelete({ _id: req.params.id, farmId: req.farmId });
+        if (!log) return res.status(404).json({ success: false, message: 'Quality log not found' });
+        res.json({ success: true, message: 'Quality log deleted' });
+    } catch (err) {
+        next(err);
+    }
+};
+

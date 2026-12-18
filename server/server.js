@@ -8,6 +8,8 @@ import cowRoutes from './src/routes/cowRoutes.js';
 import milkRoutes from './src/routes/milkRoutes.js';
 import healthRoutes from './src/routes/healthRoutes.js';
 import feedRoutes from './src/routes/feedRoutes.js';
+import financeRoutes from './src/routes/financeRoutes.js';
+import settingsRoutes from './src/routes/settingsRoutes.js';
 import { startLifecycleCron } from './src/services/lifecycleCron.js';
 import { errorHandler } from './src/middlewares/errorHandler.js';
 
@@ -21,6 +23,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/cows', cowRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/feed', feedRoutes);
+app.use('/api/finance', financeRoutes);
+app.use('/api/settings', settingsRoutes);
 // Global error handler
 app.use(errorHandler);
 

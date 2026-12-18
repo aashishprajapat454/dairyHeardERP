@@ -2,7 +2,9 @@ import express from 'express';
 import {
   recordCalvingEvent,
   registerPurchasedAnimal,
-  getCowProfile
+  getCowProfile,
+  updateCow,
+  deleteCow
 } from '../controllers/cowController.js';
 import {
   getHerdList,
@@ -19,7 +21,8 @@ router.use(protect);
 // Herd directory & registration
 router.get('/', getHerdList);
 router.post('/purchase', registerPurchasedAnimal);
-
+router.put('/:id', updateCow);
+router.delete('/:id', deleteCow);
 // Individual profile & lifecycle actions
 router.get('/:id', getCowProfile);
 router.post('/:id/ai', recordInsemination);

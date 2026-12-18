@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { Medicine, HealthLog } from '../models/HealthModels.js';
-import Cow from '../models/Cow.js';
+import Cow from '../models/cow.js';
 import TimelineEvent from '../models/TimelineEvent.js';
 
 const addDays = (date, days) => {
@@ -226,6 +226,41 @@ export const getHealthAlerts = async (req, res, next) => {
         ]);
 
         res.json({ success: true, activeWithdrawals, upcomingDues });
+    } catch (err) {
+        next(err);
+    }
+};
+export const updateMedicine = async (req, res, next) => {
+    try {
+        const medicine = await Medicine.findOneAndUpdate(
+            { _id: req.params.id, farmId: req.farmId },
+            { $set: req.body },
+            { new: true, runValidators: true }
+        );
+        if (!medicine) return res.status(404).json({ success: false, message: 'Medicine not found' });
+        res.json({ success: true, medicine });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// DELETE MEDICINE
+export const deleteMedicine = async (req, res, next) => {
+    try {
+        const medicine = await Medicine.findOneAndDelete({ _id: req.params.id, farmId: req.farmId });
+        if (!medicine) return res.status(404).json({ success: false, message: 'Medicine not found' });
+        res.json({ success: true, message: 'Medicine deleted' });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// DELETE MISTAKEN HEALTH LOG
+export const deleteHealthLog = async (req, res, next) => {
+    try {
+        const log = await HealthLog.findOneAndDelete({ _id: req.params.id, farmId: req.farmId });
+        if (!log) return res.status(404).json({ success: false, message: 'Health log not found' });
+        res.json({ success: true, message: 'Health log deleted' });
     } catch (err) {
         next(err);
     }
